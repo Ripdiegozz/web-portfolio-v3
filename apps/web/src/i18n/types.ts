@@ -19,6 +19,8 @@ export interface NavTranslations {
   toggleThemeLabel: string;
   toggleLanguageLabel: string;
   skipToContent: string;
+  mainNavAriaLabel: string;
+  toggleMenuLabel: string;
 }
 
 export interface HeroTranslations {
@@ -36,6 +38,7 @@ export interface HeroTranslations {
 
 export interface MarqueeTranslations {
   kicker: string;
+  visitBrandLabel: string;
 }
 
 export interface AboutTranslations {
@@ -166,7 +169,7 @@ export interface ExperienceItem {
   location?: string;
   highlights: string[];
   skills?: string[];
-  kpis?: { value: string; label: string }[];
+  kpis?: { value: string; label: string; metric?: 'wazuhPrs' }[];
 }
 
 export interface SocialLink {

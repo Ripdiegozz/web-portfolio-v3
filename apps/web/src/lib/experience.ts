@@ -3,6 +3,52 @@ import type { Locale } from '../i18n/types';
 /** Career start date: January 1, 2024 (SuperGIROS, Full Stack Developer - Trainee) */
 export const CAREER_START_DATE = new Date('2024-01-01T00:00:00Z');
 
+/** Verified baseline of merged PRs across the wazuh GitHub organization. */
+export const WAZUH_MERGED_PRS_FALLBACK = 220;
+
+/**
+ * Floors a count down to the nearest milestone step (default 10):
+ * e.g. 222 -> 220, 239 -> 230, 0 -> 0.
+ */
+export function floorToMilestone(count: number, step = 10): number {
+  if (!Number.isFinite(count) || count <= 0 || step <= 0) {
+    return 0;
+  }
+  return Math.floor(count / step) * step;
+}
+
+/**
+ * Returns the floored Wazuh merged PR milestone number, never regressing below
+ * the verified fallback baseline.
+ */
+export function getWazuhPrMilestone(count: number = WAZUH_MERGED_PRS_FALLBACK): number {
+  return Math.max(WAZUH_MERGED_PRS_FALLBACK, floorToMilestone(count, 10));
+}
+
+/**
+ * Formats the Wazuh merged PR milestone count:
+ * - e.g. 222 -> '220+'
+ */
+export function formatWazuhPrCount(count: number = WAZUH_MERGED_PRS_FALLBACK): string {
+  return `${getWazuhPrMilestone(count)}+`;
+}
+
+/**
+ * Formats the Wazuh merged PR KPI value for the given locale:
+ * - 'en': '220+ merged PRs'
+ * - 'es': '+220 PRs fusionados'
+ */
+export function formatWazuhPrKpi(
+  locale: Locale,
+  count: number = WAZUH_MERGED_PRS_FALLBACK,
+): string {
+  const milestone = getWazuhPrMilestone(count);
+  if (locale === 'es') {
+    return `+${milestone} PRs fusionados`;
+  }
+  return `${milestone}+ merged PRs`;
+}
+
 /**
  * Calculates completed full years of professional experience from the career start date.
  */

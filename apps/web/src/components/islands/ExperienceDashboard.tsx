@@ -1,18 +1,38 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Presence } from '@damped/react';
 import { Calendar, MapPin, Sparkles, TechIcon, ArrowUpRight } from '@portfolio/ui';
-import type { ExperienceItem, ExperienceDashboardLabels } from '../../i18n/types';
+import type { ExperienceItem, ExperienceDashboardLabels, Locale } from '../../i18n/types';
+import { formatWazuhPrKpi } from '../../lib/experience';
+import { fetchActivityData } from '../../lib/activity-client';
 
 export type { ExperienceDashboardLabels };
 
 export interface ExperienceDashboardProps {
   items: ExperienceItem[];
   labels?: ExperienceDashboardLabels;
+  locale?: Locale;
 }
 
-export default function ExperienceDashboard({ items, labels }: ExperienceDashboardProps) {
+export default function ExperienceDashboard({ items, labels, locale = 'en' }: ExperienceDashboardProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [liveWazuhPrs, setLiveWazuhPrs] = useState<number | null>(null);
   const activeJob = items[selectedIndex] ?? items[0];
+
+  useEffect(() => {
+    let active = true;
+    fetchActivityData()
+      .then((data) => {
+        if (!active) return;
+        const count = data?.wazuhMergedPrs;
+        if (typeof count === 'number' && Number.isFinite(count) && count > 0) {
+          setLiveWazuhPrs(count);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const tablistAriaLabel = labels?.tablistAriaLabel ?? 'Work Experience by Company';
   const activeLabel = labels?.active ?? 'Active';
@@ -143,7 +163,11 @@ export default function ExperienceDashboard({ items, labels }: ExperienceDashboa
               >
                 <span className="flex items-center gap-1.5 font-sans-display text-base font-semibold text-text-primary">
                   <Sparkles className="size-3.5 text-accent shrink-0" />
-                  <span>{kpi.value}</span>
+                  <span>
+                    {kpi.metric === 'wazuhPrs' && liveWazuhPrs !== null
+                      ? formatWazuhPrKpi(locale, liveWazuhPrs)
+                      : kpi.value}
+                  </span>
                 </span>
                 <span className="mt-1 font-mono-code text-[11px] text-text-muted">
                   {kpi.label}

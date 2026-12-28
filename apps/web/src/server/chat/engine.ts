@@ -8,7 +8,12 @@ export interface ChatRequestPayload {
   locale?: 'en' | 'es';
 }
 
-import { formatYearsOfExperience, getYearsOfExperience } from '../../lib/experience';
+import {
+  formatWazuhPrCount,
+  formatWazuhPrKpi,
+  formatYearsOfExperience,
+  getYearsOfExperience,
+} from '../../lib/experience';
 
 export interface ChatEngineOptions {
   workersAi?: { run(model: string, input: unknown): Promise<unknown> } | undefined;
@@ -34,29 +39,29 @@ Current Role:
 - Company: Wazuh | Jan 2026 – Present
 - Role: Full Stack Engineer (Remote)
 - Key Responsibilities & Achievements:
-  - Designed and built the Wazuh AI Assistant end to end (tools revamp, privacy never-send enforcement, RBAC sanitization, session persistence), enabling security analysts to query platform data using natural language.
-  - Designed and shipped security hardening across the dashboard: provider API-key encryption at rest, encryption key generated on install, and log/CSV injection fixes.
-  - Built new surfaces and platform improvements: Case management, Engine Health dashboards, unified Security Analytics search, bundle minification, and dependency reduction for 90,000+ deployments across open-source dashboard repositories (180+ merged PRs).
+  - Designed and built the Wazuh AI Assistant end to end, turning manual SIEM searches into guided, actionable answers with RBAC sanitization, strict privacy controls on AI provider data, and session persistence.
+  - Shipped security hardening across the dashboard: API-key encryption at rest, install-time key generation, and log/CSV injection fixes.
+  - Delivered Case Management, Engine Health, Security Analytics, Threat Hunting, and Vulnerability Detection surfaces, plus bundle minification and GitHub Actions CI/CD improvements for 90,000+ users across open-source dashboard repositories (${formatWazuhPrKpi('en')}).
 
 Previous Roles & Impact:
 - Company: Tres Pi Medios (Client: Stanley Black & Decker) | Jul 2024 – Jan 2026
   - Role: Back End Developer (Remote)
-  - Designed and built an internal tool loan and repair app for Stanley Black & Decker Italy, cutting task completion time by 50%.
-  - Designed and built an Azure Function integrating generative AI to automate Zendesk customer support replies for Stanley Black & Decker in the US and Canada.
-  - Built real-time data feeds for Power BI operational dashboards with i18n support for Italian and English.
+  - Designed and built a tool loan and repair app for Stanley Black & Decker Italy, cutting task completion time by 50%, with Italian/English i18n support.
+  - Built an Azure Function with GenAI automating Zendesk customer support replies for Stanley Black & Decker in the US and Canada, with Smooch (Zendesk Conversations) routing.
+  - Executed a serverless migration that decommissioned 4 legacy services, and built real-time Power BI data feeds for operational dashboards.
 - Company: SuperGIROS | Jan 2024 – Jul 2024
   - Role: Full Stack Developer - Trainee (On-site / Hybrid)
-  - Designed and built internal back-office tools serving 1,100+ financial service points in Norte de Santander.
-  - Designed and built a Node.js sales chatbot that reduced helpdesk support calls by 60%.
-  - Improved web app load speed by 40% through code refactoring, Angular upgrades, and Java/Spring Boot microservices connected to Oracle databases.
+  - Built back-office tools and an inventory/procurement app that cut turnaround time by 50% across 1,100+ service points in Norte de Santander.
+  - Built a Node.js sales chatbot that reduced helpdesk support calls by 60%.
+  - Improved web app load speed by 40% through refactoring, Angular upgrades, and Java/Spring Boot microservices backed by Oracle SQL.
 
 Technical Stack & Core Skills:
-- Languages: TypeScript, JavaScript, Python, SQL, HTML5, CSS3
-- Frontend: React 19, Astro 5, Next.js, Tailwind CSS v4, Three.js, Lucide Icons
-- Backend & APIs: Node.js, Express.js, Hono, REST, GraphQL, Server-Sent Events, WebSockets
-- Cloud & Infrastructure: Cloudflare Workers & Pages, AWS, Azure Functions, Docker, Linux, CI/CD (GitHub Actions)
-- AI & Search: LLMs, OpenAI API, Cloudflare Workers AI, OpenSearch, Elasticsearch, RAG architecture
-- Databases: PostgreSQL, MongoDB, Cloudflare KV, SQLite
+- Languages: TypeScript, JavaScript, Java, SQL, Bash, HTML5, CSS3
+- Frontend: React, Next.js, Angular, Astro, Tailwind CSS, Redux, Vite
+- Backend & APIs: Node.js, Express.js, Spring Boot, Hono, REST APIs, WebSockets
+- Databases & Search: PostgreSQL, MongoDB, MySQL, Oracle SQL, OpenSearch, Elasticsearch
+- Cloud, DevOps & Testing: Docker, Linux, AWS, Azure, GCP, Cloudflare Workers, GitHub Actions, Vitest, Jest, Playwright, Turborepo
+- AI & LLM Tooling: OpenAI API, LLM Integrations, RBAC-aware AI workflows, Cloudflare Workers AI
 - Section Link: [Skills](#skills)
 
 Featured Projects:
@@ -66,9 +71,9 @@ Featured Projects:
 - Section Link: [Projects](#projects)
 
 Experience & Career:
-- Wazuh (Jan 2026 – Present): Full Stack Engineer on Wazuh AI Assistant, Security Hardening & Dashboard (90k+ users, 180+ merged PRs).
-- Tres Pi Medios (Jul 2024 – Jan 2026): Back End Developer for Stanley Black & Decker (Italy & US/Canada).
-- SuperGIROS (Jan 2024 – Jul 2024): Full Stack Developer - Trainee (1,100+ points, chatbot, 40% speedup).
+- Wazuh (Jan 2026 – Present): Full Stack Engineer on Wazuh AI Assistant, Security Hardening & Dashboard (90,000+ users, ${formatWazuhPrCount()} merged PRs).
+- Tres Pi Medios (Jul 2024 – Jan 2026): Back End Developer for Stanley Black & Decker (Italy & US/Canada; -50% task time, Zendesk GenAI automation, serverless migration).
+- SuperGIROS (Jan 2024 – Jul 2024): Full Stack Developer - Trainee (1,100+ points, -50% turnaround, -60% helpdesk calls, +40% web speed).
 - Section Link: [Experience](#experience)
 
 Contact & Availability:
@@ -175,7 +180,7 @@ export function generateLocalFallbackResponse(
 
   if (locale === 'es') {
     if (query.includes('wazuh') || query.includes('actual')) {
-      return 'Actualmente Diego es Full Stack Engineer en Wazuh (desde enero de 2026), donde diseñó y construyó el **Wazuh AI Assistant** de principio a fin, implementó el endurecimiento de seguridad y mejoras en la plataforma para más de 90.000 despliegues (con 180+ PR fusionados). Conoce más en la sección de [Experiencia](#experience).';
+      return `Actualmente Diego es Full Stack Engineer en Wazuh (desde enero de 2026), donde diseñó y construyó el **Wazuh AI Assistant** de principio a fin —convirtiendo búsquedas manuales de SIEM en respuestas guiadas y accionables con sanitización RBAC, controles estrictos de privacidad de datos para proveedores de IA y persistencia de sesión—, además de endurecimiento de seguridad y mejoras de plataforma para más de 90.000 usuarios (con ${formatWazuhPrKpi('es')}). Conoce más en la sección de [Experiencia](#experience).`;
     }
     if (
       query.includes('experiencia') ||
@@ -188,7 +193,7 @@ export function generateLocalFallbackResponse(
       query.includes('años') ||
       query.includes('trabajo')
     ) {
-      return `Diego cuenta con más de **${expYearsCount} años de experiencia** construyendo software en producción: inició en **SuperGIROS** (herramientas para 1.100+ puntos de atención y chatbot que redujo llamadas un 60%), continuó en **Tres Pi Medios** para Stanley Black & Decker (reducción del 50% en tiempo de app y bot de soporte con IA), y actualmente en **Wazuh** liderando features clave de AI Assistant y seguridad. Explora su trayectoria en [Experiencia](#experience).`;
+      return `Diego cuenta con más de **${expYearsCount} años de experiencia** construyendo software en producción: inició en **SuperGIROS** (herramientas internas y app de inventario/compras que redujo tiempos de respuesta un 50% en 1.100+ puntos de atención, chatbot de ventas en Node.js que redujo llamadas de soporte un 60%, y +40% de velocidad web con Angular y microservicios Java/Spring Boot sobre Oracle SQL), continuó en **Tres Pi Medios** para Stanley Black & Decker (app de préstamo y reparación de herramientas con -50% en tiempo de tareas y migración serverless que retiró 4 servicios legados, además de automatización de soporte con IA en Azure Function para Zendesk), y actualmente en **Wazuh** liderando el Wazuh AI Assistant, endurecimiento de seguridad y mejoras de plataforma. Explora su trayectoria en [Experiencia](#experience).`;
     }
     if (
       query.includes('stack') ||
@@ -199,7 +204,7 @@ export function generateLocalFallbackResponse(
       query.includes('ia') ||
       query.includes('ai')
     ) {
-      return 'El stack principal de Diego incluye **TypeScript, React 19, Astro, Node.js, Python, OpenSearch, Tailwind CSS, Cloudflare Workers y Docker**, con especialización en tooling de IA y sistemas escalables. Puedes ver el bento grid completo en la sección de [Habilidades](#skills).';
+      return 'El stack principal de Diego incluye **TypeScript, React, Node.js, OpenSearch, Elasticsearch, OpenAI, PostgreSQL, Docker y Linux**, con especialización en tooling de IA y sistemas escalables. Puedes ver el bento grid completo en la sección de [Habilidades](#skills).';
     }
     if (
       query.includes('contact') ||
@@ -219,7 +224,7 @@ export function generateLocalFallbackResponse(
 
   // English fallback
   if (query.includes('wazuh') || query.includes('current')) {
-    return 'Diego is currently a Full Stack Engineer at Wazuh (since Jan 2026), where he designed and built the **Wazuh AI Assistant** end to end, shipped security hardening across the dashboard, and delivered platform improvements for 90,000+ deployments with 180+ merged PRs. Explore more in the [Experience](#experience) section.';
+    return `Diego is currently a Full Stack Engineer at Wazuh (since Jan 2026), where he designed and built the **Wazuh AI Assistant** end to end, turning manual SIEM searches into guided, actionable answers with RBAC sanitization, strict privacy controls on AI provider data, and session persistence. He also shipped security hardening (API-key encryption at rest, install-time key generation, log/CSV injection fixes) and platform improvements (Case Management, Engine Health, Security Analytics, Threat Hunting, Vulnerability Detection, bundle minification, and GitHub Actions CI/CD) for 90,000+ users with ${formatWazuhPrKpi('en')}. Explore more in the [Experience](#experience) section.`;
   }
   if (
     query.includes('experience') ||
@@ -233,7 +238,7 @@ export function generateLocalFallbackResponse(
     query.includes('work') ||
     query.includes('job')
   ) {
-    return `Diego has **${expYearsSnippetEn} of experience** building production software: started at **SuperGIROS** (tools for 1,100+ branches and a chatbot cutting support calls by 60%), built enterprise tools for Stanley Black & Decker at **Tres Pi Medios** (-50% task time, AI support bot), and now designs AI tooling and scalable backends at **Wazuh**. Explore his career timeline in [Experience](#experience).`;
+    return `Diego has **${expYearsSnippetEn} of experience** building production software: started at **SuperGIROS** (back-office tools and an inventory/procurement app cutting turnaround by 50% across 1,100+ service points, a Node.js sales chatbot reducing helpdesk calls by 60%, and a 40% web speedup via refactoring, Angular upgrades, and Java/Spring Boot microservices with Oracle SQL), moved to **Tres Pi Medios** for Stanley Black & Decker (tool loan & repair app for Italy with -50% task time and IT/EN i18n, an Azure Function with GenAI automating Zendesk support for the US and Canada with Smooch routing, and a serverless migration decommissioning 4 legacy services), and now designs the Wazuh AI Assistant and security hardening at **Wazuh**. Explore his career timeline in [Experience](#experience).`;
   }
   if (
     query.includes('stack') ||
@@ -244,7 +249,7 @@ export function generateLocalFallbackResponse(
     query.includes('ai') ||
     query.includes('llm')
   ) {
-    return "Diego's primary stack includes **TypeScript, React 19, Astro, Node.js, Python, OpenSearch, Cloudflare Workers, Tailwind CSS, and Docker**, specializing in AI tooling and scalable web applications. Explore the full interactive bento grid in the [Skills](#skills) section.";
+    return "Diego's primary stack includes **TypeScript, React, Node.js, OpenSearch, Elasticsearch, OpenAI, PostgreSQL, Docker, and Linux**, specializing in AI tooling and scalable web applications. Explore the full interactive bento grid in the [Skills](#skills) section.";
   }
   if (
     query.includes('contact') ||

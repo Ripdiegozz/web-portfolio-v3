@@ -1,19 +1,21 @@
 ---
 import Section from './Section.astro';
 import ExperienceDashboard from '../islands/ExperienceDashboard';
-import type { ExperienceTranslations } from '../../i18n';
+import type { ExperienceTranslations, Locale } from '../../i18n';
 import { en } from '../../i18n/locales/en';
 
 interface Props {
   dict?: ExperienceTranslations;
+  locale?: Locale;
 }
 
-const { dict = en.experience } = Astro.props;
+const { dict = en.experience, locale = 'en' } = Astro.props;
 ---
 <Section label="experience" number="02" title={dict.sectionTitle}>
   <ExperienceDashboard
     client:visible
     items={dict.items}
+    locale={locale}
     labels={{
       active: dict.activeLabel,
       at: dict.atLabel,

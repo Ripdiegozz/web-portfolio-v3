@@ -74,6 +74,9 @@ describe('fetchGitHubActivity', () => {
     expect((init.headers as Record<string, string>)['content-type']).toBe('application/json');
     const body = JSON.parse(init.body as string) as { query: string };
     expect(body.query).toContain('contributionCalendar');
+    expect(body.query).toContain('wazuhMergedPrs');
+    expect(body.query).toContain('author:Ripdiegozz type:pr is:merged org:wazuh');
+    expect(body.query).toContain('issueCount');
   });
   it('throws with the status when upstream responds with an error', async () => {
     const fetchImpl = vi.fn(async () => new Response('boom', { status: 401 }));

@@ -25,6 +25,46 @@ describe('activity mapper', () => {
     expect(grid.weeks[1]!.days[0]!.level).toBe(0);
     expect(grid.weeks[1]!.days[1]!.level).toBe(4);
   });
+  it('omits wazuhMergedPrs when absent from the payload', () => {
+    const grid = mapContributionsResponse(sample);
+    expect(grid).toEqual({
+      totalContributions: 42,
+      weeks: [
+        { days: [{ date: '2026-08-20', count: 9, level: 3 }] },
+        {
+          days: [
+            { date: '2026-08-21', count: 0, level: 0 },
+            { date: '2026-08-22', count: 14, level: 4 },
+          ],
+        },
+      ],
+    });
+    expect('wazuhMergedPrs' in grid).toBe(false);
+  });
+  it('maps wazuhMergedPrs from search issueCount when positive', () => {
+    const grid = mapContributionsResponse({
+      ...sample,
+      data: {
+        ...sample.data,
+        wazuhMergedPrs: { issueCount: 234.9 },
+      },
+    });
+    expect(grid.wazuhMergedPrs).toBe(234);
+  });
+  it('omits wazuhMergedPrs when issueCount is absent, zero, negative, or non-finite', () => {
+    for (const issueCount of [undefined, 0, -5, Number.NaN, Number.POSITIVE_INFINITY, '10' as unknown as number]) {
+      const grid = mapContributionsResponse({
+        ...sample,
+        data: { ...sample.data, wazuhMergedPrs: { issueCount } },
+      });
+      expect('wazuhMergedPrs' in grid).toBe(false);
+    }
+    const grid = mapContributionsResponse({
+      ...sample,
+      data: { ...sample.data, wazuhMergedPrs: {} },
+    });
+    expect('wazuhMergedPrs' in grid).toBe(false);
+  });
   it('buckets counts correctly', () => {
     expect(levelForCount(0)).toBe(0);
     expect(levelForCount(3)).toBe(1);

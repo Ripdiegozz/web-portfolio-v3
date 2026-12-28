@@ -25,10 +25,37 @@ describe('Chat Engine & Knowledge Base', () => {
     expect(promptEn).toContain('Company: SuperGIROS | Jan 2024 – Jul 2024');
     expect(promptEn).toContain('Role: Full Stack Developer - Trainee');
     expect(promptEn).toContain('SuperGIROS (Jan 2024 – Jul 2024): Full Stack Developer - Trainee');
-    expect(promptEn).toContain('180+ merged PRs');
+    expect(promptEn).toContain('220+ merged PRs');
+    expect(promptEn).not.toContain('180+');
     expect(promptEn).not.toContain('130+');
     expect(promptEn).not.toContain('Aug 2023');
     expect(promptEn).not.toContain('Intern');
+
+    // Synced technical stack
+    expect(promptEn).toContain('Languages: TypeScript, JavaScript, Java, SQL, Bash, HTML5, CSS3');
+    expect(promptEn).toContain('Spring Boot');
+    expect(promptEn).toContain('Angular');
+    expect(promptEn).toContain('Oracle SQL');
+    expect(promptEn).toContain('OpenSearch');
+    expect(promptEn).toContain('Elasticsearch');
+    expect(promptEn).toContain('Azure');
+    expect(promptEn).toContain('GCP');
+    expect(promptEn).toContain('Playwright');
+    expect(promptEn).toContain('Turborepo');
+    expect(promptEn).toContain('RBAC-aware AI workflows');
+
+    // Updated career highlights
+    expect(promptEn).toContain('RBAC sanitization');
+    expect(promptEn).toContain('Threat Hunting');
+    expect(promptEn).toContain('Vulnerability Detection');
+    expect(promptEn).toContain('Smooch (Zendesk Conversations) routing');
+    expect(promptEn).toContain('serverless migration that decommissioned 4 legacy services');
+    expect(promptEn).toContain('inventory/procurement app');
+    expect(promptEn).toContain('Java/Spring Boot microservices backed by Oracle SQL');
+
+    // No unverified stack claims
+    expect(promptEn).not.toContain('Python');
+    expect(promptEn).not.toContain('GraphQL');
 
     const promptEs = buildSystemPrompt('es', referenceDate);
     expect(promptEs).toContain('Diego Alonso García Guerrero');
@@ -36,13 +63,18 @@ describe('Chat Engine & Knowledge Base', () => {
     expect(promptEs).toContain('Responde SIEMPRE en español');
     expect(promptEs).toContain('Wazuh');
     expect(promptEs).toContain('SuperGIROS');
+    expect(promptEs).toContain('220+ merged PRs');
+    expect(promptEs).not.toContain('180+');
+    expect(promptEs).not.toContain('Python');
+    expect(promptEs).not.toContain('GraphQL');
   });
 
   it('generates accurate grounded responses in Spanish fallback', () => {
     const wazuhRes = generateLocalFallbackResponse('¿Qué hace en wazuh?', 'es', referenceDate);
     expect(wazuhRes).toContain('Wazuh AI Assistant');
     expect(wazuhRes).toContain('Full Stack Engineer en Wazuh');
-    expect(wazuhRes).toContain('180+ PR fusionados');
+    expect(wazuhRes).toContain('+220 PRs fusionados');
+    expect(wazuhRes).not.toContain('180+');
     expect(wazuhRes).not.toContain('130+');
 
     const expRes = generateLocalFallbackResponse(
@@ -52,6 +84,9 @@ describe('Chat Engine & Knowledge Base', () => {
     );
     expect(expRes).toContain('más de **2 años de experiencia**');
     expect(expRes).toContain('SuperGIROS');
+    expect(expRes).toContain('Zendesk');
+    expect(expRes).toContain('migración serverless');
+    expect(expRes).toContain('4 servicios legados');
     expect(
       generateLocalFallbackResponse(
         '¿Cuál es su experiencia?',
@@ -66,7 +101,16 @@ describe('Chat Engine & Knowledge Base', () => {
       referenceDate,
     );
     expect(stackRes).toContain('TypeScript');
-    expect(stackRes).toContain('React 19');
+    expect(stackRes).toContain('React');
+    expect(stackRes).toContain('Node.js');
+    expect(stackRes).toContain('OpenSearch');
+    expect(stackRes).toContain('Elasticsearch');
+    expect(stackRes).toContain('OpenAI');
+    expect(stackRes).toContain('PostgreSQL');
+    expect(stackRes).toContain('Docker');
+    expect(stackRes).toContain('Linux');
+    expect(stackRes).not.toContain('Python');
+    expect(stackRes).not.toContain('GraphQL');
 
     const contactRes = generateLocalFallbackResponse(
       '¿Cómo puedo contactar a Diego?',
@@ -88,7 +132,8 @@ describe('Chat Engine & Knowledge Base', () => {
     const wazuhRes = generateLocalFallbackResponse('tell me about wazuh', 'en', referenceDate);
     expect(wazuhRes).toContain('Wazuh AI Assistant');
     expect(wazuhRes).toContain('Full Stack Engineer at Wazuh');
-    expect(wazuhRes).toContain('180+ merged PRs');
+    expect(wazuhRes).toContain('220+ merged PRs');
+    expect(wazuhRes).not.toContain('180+');
     expect(wazuhRes).not.toContain('130+');
 
     const expRes = generateLocalFallbackResponse(
@@ -98,6 +143,9 @@ describe('Chat Engine & Knowledge Base', () => {
     );
     expect(expRes).toContain('**2+ years of experience**');
     expect(expRes).toContain('SuperGIROS');
+    expect(expRes).toContain('Zendesk');
+    expect(expRes).toContain('serverless migration');
+    expect(expRes).toContain('4 legacy services');
     expect(
       generateLocalFallbackResponse(
         'tell me about his experience',
@@ -105,6 +153,23 @@ describe('Chat Engine & Knowledge Base', () => {
         new Date('2027-01-01T00:00:00Z'),
       ),
     ).toContain('**3+ years of experience**');
+
+    const stackRes = generateLocalFallbackResponse(
+      'what is his tech stack?',
+      'en',
+      referenceDate,
+    );
+    expect(stackRes).toContain('TypeScript');
+    expect(stackRes).toContain('React');
+    expect(stackRes).toContain('Node.js');
+    expect(stackRes).toContain('OpenSearch');
+    expect(stackRes).toContain('Elasticsearch');
+    expect(stackRes).toContain('OpenAI');
+    expect(stackRes).toContain('PostgreSQL');
+    expect(stackRes).toContain('Docker');
+    expect(stackRes).toContain('Linux');
+    expect(stackRes).not.toContain('Python');
+    expect(stackRes).not.toContain('GraphQL');
 
     const contactRes = generateLocalFallbackResponse(
       'how to hire or contact?',

@@ -53,9 +53,13 @@ describe('Markdown for Agents content negotiation', () => {
     const md = await generateMarkdownForPath('/');
     expect(md).toBeDefined();
     expect(md).toContain('Diego Alonso García Guerrero');
-    expect(md).toContain('Full-Stack Software Engineer at Wazuh');
+    expect(md).toContain('## Overview');
+    expect(md).toContain('Full-Stack Engineer at Wazuh');
     expect(md).toContain('## Experience');
-    expect(md).toContain('## Core Skills');
+    expect(md).toContain('## Core Skills & Stack');
+    expect(md).toContain('## Selected Projects');
+    expect(md).toContain('## Recent Articles');
+    expect(md).toContain('## Contact');
   });
 
   it('generates Spanish markdown profile for /es path', async () => {
@@ -63,21 +67,55 @@ describe('Markdown for Agents content negotiation', () => {
     expect(md).toBeDefined();
     expect(md).toContain('Diego Alonso García Guerrero');
     expect(md).toContain('https://dagadev.net/es');
+    expect(md).toContain('## Resumen');
+    expect(md).toContain('Ingeniero Full-Stack en Wazuh');
+    expect(md).toContain('## Sobre mí');
+    expect(md).toContain('## Experiencia');
+    expect(md).toContain('## Stack técnico y habilidades');
+    expect(md).toContain('## Proyectos destacados');
+    expect(md).toContain('## Artículos recientes');
+    expect(md).toContain('## Contacto');
+    expect(md).toContain('**Contribuciones clave:**');
+    expect(md).toContain('**Tecnologías:**');
+    expect(md).toContain('**Repositorio:**');
+    expect(md).toContain('**En vivo:**');
   });
 
-  it('generates blog list markdown for /blog', async () => {
+  it('generates blog list markdown for /blog and /es/blog', async () => {
     const md = await generateMarkdownForPath('/blog');
     expect(md).toBeDefined();
     expect(md).toContain('Hello World Post');
     expect(md).toContain('A test post description');
+    expect(md).toContain('**Published:**');
+    expect(md).toContain('**Tags:**');
+    expect(md).toContain('**Summary:**');
+
+    const mdEs = await generateMarkdownForPath('/es/blog');
+    expect(mdEs).toBeDefined();
+    expect(mdEs).toContain('Hello World Post');
+    expect(mdEs).toContain('**Publicado:**');
+    expect(mdEs).toContain('**Etiquetas:**');
+    expect(mdEs).toContain('**Resumen:**');
   });
 
-  it('generates single article markdown for /blog/:slug', async () => {
+  it('generates single article markdown for /blog/:slug and /es/blog/:slug', async () => {
     const md = await generateMarkdownForPath('/blog/hello-world');
     expect(md).toBeDefined();
     expect(md).toContain('# Hello World Post');
     expect(md).toContain('This is the test body content in markdown.');
     expect(md).toContain('Diego Alonso García Guerrero');
+    expect(md).toContain('**Author:**');
+    expect(md).toContain('**Date:**');
+    expect(md).toContain('**Tags:**');
+    expect(md).toContain('**Canonical URL:**');
+
+    const mdEs = await generateMarkdownForPath('/es/blog/hello-world');
+    expect(mdEs).toBeDefined();
+    expect(mdEs).toContain('# Hello World Post');
+    expect(mdEs).toContain('**Autor:**');
+    expect(mdEs).toContain('**Fecha:**');
+    expect(mdEs).toContain('**Etiquetas:**');
+    expect(mdEs).toContain('**URL canónica:** https://dagadev.net/es/blog/hello-world/');
   });
 
   it('creates proper HTTP Response with markdown headers', () => {

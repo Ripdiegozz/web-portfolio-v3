@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   CAREER_START_DATE,
+  WAZUH_MERGED_PRS_FALLBACK,
+  floorToMilestone,
   formatHeroKicker,
+  formatWazuhPrCount,
+  formatWazuhPrKpi,
   formatYearsOfExperience,
+  getWazuhPrMilestone,
   getYearsOfExperience,
 } from './experience';
 import { en } from '../i18n/locales/en';
@@ -28,9 +33,52 @@ describe('Career history in locales', () => {
     ]);
   });
 
-  it('shows the merged PR count in both languages', () => {
-    expect(en.experience.items[0]?.kpis?.map((kpi) => kpi.value)).toContain('180+ merged PRs');
-    expect(es.experience.items[0]?.kpis?.map((kpi) => kpi.value)).toContain('180+ PR fusionados');
+  it('shows the merged PR count in both languages with the wazuhPrs metric marker', () => {
+    const enPrKpi = en.experience.items[0]?.kpis?.find((kpi) => kpi.metric === 'wazuhPrs');
+    const esPrKpi = es.experience.items[0]?.kpis?.find((kpi) => kpi.metric === 'wazuhPrs');
+
+    expect(enPrKpi?.value).toBe('220+ merged PRs');
+    expect(esPrKpi?.value).toBe('+220 PRs fusionados');
+  });
+});
+
+describe('Wazuh PR Milestone Utilities', () => {
+  it('floors counts down to the nearest milestone step', () => {
+    expect(floorToMilestone(222)).toBe(220);
+    expect(floorToMilestone(239)).toBe(230);
+    expect(floorToMilestone(220)).toBe(220);
+    expect(floorToMilestone(9)).toBe(0);
+    expect(floorToMilestone(0)).toBe(0);
+    expect(floorToMilestone(-15)).toBe(0);
+    expect(floorToMilestone(Number.NaN)).toBe(0);
+    expect(floorToMilestone(Number.POSITIVE_INFINITY)).toBe(0);
+    expect(floorToMilestone(255, 25)).toBe(250);
+    expect(floorToMilestone(255, 0)).toBe(0);
+  });
+
+  it('never regresses below the verified fallback baseline', () => {
+    expect(getWazuhPrMilestone()).toBe(WAZUH_MERGED_PRS_FALLBACK);
+    expect(getWazuhPrMilestone(180)).toBe(WAZUH_MERGED_PRS_FALLBACK);
+    expect(getWazuhPrMilestone(0)).toBe(WAZUH_MERGED_PRS_FALLBACK);
+    expect(getWazuhPrMilestone(229)).toBe(220);
+    expect(getWazuhPrMilestone(230)).toBe(230);
+    expect(getWazuhPrMilestone(247)).toBe(240);
+  });
+
+  it('formats milestone counts cleanly', () => {
+    expect(formatWazuhPrCount()).toBe('220+');
+    expect(formatWazuhPrCount(222)).toBe('220+');
+    expect(formatWazuhPrCount(259)).toBe('250+');
+    expect(formatWazuhPrCount(100)).toBe('220+');
+  });
+
+  it('formats localized KPI strings in English and Spanish', () => {
+    expect(formatWazuhPrKpi('en')).toBe('220+ merged PRs');
+    expect(formatWazuhPrKpi('es')).toBe('+220 PRs fusionados');
+    expect(formatWazuhPrKpi('en', 248)).toBe('240+ merged PRs');
+    expect(formatWazuhPrKpi('es', 248)).toBe('+240 PRs fusionados');
+    expect(formatWazuhPrKpi('en', 120)).toBe('220+ merged PRs');
+    expect(formatWazuhPrKpi('es', 120)).toBe('+220 PRs fusionados');
   });
 });
 

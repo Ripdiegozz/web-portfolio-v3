@@ -83,16 +83,26 @@ describe('i18n core utilities', () => {
   });
 
   it('evaluates experience snippets dynamically via getters in en and es dictionaries', () => {
-    // Verified that properties are dynamic getters rather than statically baked strings
-    expect(en.about.lead).toContain('building production web applications');
-    expect(en.hero.lead).toContain('building production software');
-    expect(en.hero.kicker).toContain('in production');
-    expect(en.meta.description).toContain('of experience building scalable web apps');
+    // Verify properties are dynamic getters rather than statically baked strings
+    expect(typeof Object.getOwnPropertyDescriptor(en.about, 'lead')?.get).toBe('function');
+    expect(typeof Object.getOwnPropertyDescriptor(en.hero, 'lead')?.get).toBe('function');
+    expect(typeof Object.getOwnPropertyDescriptor(en.hero, 'kicker')?.get).toBe('function');
+    expect(typeof Object.getOwnPropertyDescriptor(en.meta, 'description')?.get).toBe('function');
 
-    expect(es.about.lead).toContain('construyendo aplicaciones web en producción');
-    expect(es.hero.lead).toContain('construyendo software en producción');
+    expect(typeof Object.getOwnPropertyDescriptor(es.about, 'lead')?.get).toBe('function');
+    expect(typeof Object.getOwnPropertyDescriptor(es.hero, 'lead')?.get).toBe('function');
+    expect(typeof Object.getOwnPropertyDescriptor(es.hero, 'kicker')?.get).toBe('function');
+    expect(typeof Object.getOwnPropertyDescriptor(es.meta, 'description')?.get).toBe('function');
+
+    expect(en.about.lead).toContain('owning systems end to end');
+    expect(en.hero.lead).toContain('shipping production software');
+    expect(en.hero.kicker).toContain('in production');
+    expect(en.meta.description).toContain('of experience shipping production web apps');
+
+    expect(es.about.lead).toContain('asumiendo sistemas de principio a fin');
+    expect(es.hero.lead).toContain('llevando software a producción');
     expect(es.hero.kicker).toContain('en producción');
-    expect(es.meta.description).toContain('de experiencia construyendo aplicaciones web');
+    expect(es.meta.description).toContain('de experiencia llevando a producción');
 
     // Confirm that accessing through getTranslations returns current experience values
     const dictEn = getTranslations('en');

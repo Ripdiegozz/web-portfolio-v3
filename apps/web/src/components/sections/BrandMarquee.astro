@@ -1,9 +1,13 @@
 ---
 interface Props {
   kicker?: string;
+  visitBrandLabel?: string;
 }
 
-const { kicker = "TEAMS & CLIENTS I'VE WORKED WITH" } = Astro.props;
+const {
+  kicker = "TEAMS & CLIENTS I'VE WORKED WITH",
+  visitBrandLabel = 'Visit {brand}',
+} = Astro.props;
 
 const brands = [
   {
@@ -48,7 +52,7 @@ const brands = [
             target="_blank"
             rel="noopener noreferrer"
             class="group flex items-center justify-center rounded-lg p-2 transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            aria-label={`Visit ${brand.name}`}
+            aria-label={visitBrandLabel.replace('{brand}', brand.name)}
           >
             <img
               src={brand.src}

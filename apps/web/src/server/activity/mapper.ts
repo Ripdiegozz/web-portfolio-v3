@@ -27,6 +27,7 @@ interface GraphQLResponse {
         contributionCalendar?: ContributionCalendarPayload;
       };
     };
+    wazuhMergedPrs?: { issueCount?: number };
   };
 }
 
@@ -47,7 +48,7 @@ export function mapContributionsResponse(payload: unknown): ActivityGrid {
     (p.data?.viewer?.contributionsCollection as { totalContributions?: number } | undefined)?.totalContributions ??
     0;
 
-  return {
+  const grid: ActivityGrid = {
     totalContributions: total,
     weeks: (cal.weeks ?? []).map((week) => ({
       days: (week.contributionDays ?? []).map((day) => ({
@@ -57,6 +58,13 @@ export function mapContributionsResponse(payload: unknown): ActivityGrid {
       })),
     })),
   };
+
+  const wazuhMergedPrs = p.data?.wazuhMergedPrs?.issueCount;
+  if (typeof wazuhMergedPrs === 'number' && Number.isFinite(wazuhMergedPrs) && wazuhMergedPrs > 0) {
+    grid.wazuhMergedPrs = Math.floor(wazuhMergedPrs);
+  }
+
+  return grid;
 }
 
 export function emptyGrid(): ActivityGrid {

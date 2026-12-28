@@ -16,6 +16,7 @@ export interface ActivityGrid {
   weeks: Array<{
     days: Array<{ date: string; count: number; level: number }>;
   }>;
+  wazuhMergedPrs?: number;
 }
 
 export interface ActivityDeps {

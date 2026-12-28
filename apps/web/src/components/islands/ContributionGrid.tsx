@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { Sparkles, Calendar, ExternalLink } from '@portfolio/ui';
 import type { ContributionGridLabels } from '../../i18n/types';
+import { fetchActivityData } from '../../lib/activity-client';
 
 export type { ContributionGridLabels };
 
@@ -13,6 +14,7 @@ export interface ActivityDay {
 export interface ContributionGridData {
   totalContributions: number;
   weeks: Array<{ days: ActivityDay[] }>;
+  wazuhMergedPrs?: number;
 }
 
 export interface ContributionGridProps {
@@ -151,16 +153,15 @@ export default function ContributionGrid({ labels, months }: ContributionGridPro
   const moreLabel = labels?.more ?? 'More';
   const syncingTitle = labels?.syncingTitle ?? 'GitHub activity is syncing';
   const syncingDescription =
-    labels?.syncingDescription ?? 'Configure your GITHUB_TOKEN to display real-time contribution analytics.';
+    labels?.syncingDescription ?? 'GitHub activity is temporarily unavailable. View live contributions on GitHub.';
   const viewOnGithub = labels?.viewOnGithub ?? 'View on GitHub';
 
   useEffect(() => {
     let active = true;
-    fetch('/api/activity/')
-      .then((r) => r.json())
-      .then((body: { ok?: boolean; data?: ContributionGridData }) => {
+    fetchActivityData()
+      .then((data) => {
         if (!active) return;
-        if (body?.ok && body.data) setGrid(body.data);
+        if (data) setGrid(data);
         else setFailed(true);
       })
       .catch(() => {

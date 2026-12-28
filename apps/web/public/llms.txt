@@ -1,27 +1,27 @@
-# Diego Alonso García — Full Stack Engineer
+# Diego Alonso García — Full-Stack Engineer
 
-> Full Stack Engineer with 2+ years of experience building scalable web applications, distributed systems, and AI/LLM tooling.
+> Full-Stack Engineer with 2+ years of experience (since Jan 2024; approaching 3 years) building scalable web applications, distributed systems, and AI/LLM tooling.
 
 ## Personal & Entity Information
 - **Full Name:** Diego Alonso García Guerrero
 - **Known as:** Diego Alonso García, Diego García, dagadev
 - **Website:** https://dagadev.net
 - **Location:** Colombia
-- **Experience:** 2+ years (since Jan 2024)
-- **Current Role:** Full Stack Engineer at Wazuh since Jan 2026, designing and building the Wazuh AI Assistant end to end for a platform used by 90,000+ users, with 180+ merged PRs across Wazuh's open-source dashboard repositories
+- **Experience:** 2+ years (since Jan 2024; approaching 3 years)
+- **Current Role:** Full-Stack Engineer at Wazuh since Jan 2026, building the Wazuh AI Assistant end to end for a platform used by 90,000+ users, with 220+ merged PRs across Wazuh's open-source dashboard repositories
 - **GitHub:** https://github.com/Ripdiegozz
 - **LinkedIn:** https://www.linkedin.com/in/dagadev
 
 ## Core Specializations & Skills
 - **Frontend & UI:** TypeScript, React, Next.js, Angular, Tailwind CSS, Astro, Redux, Vite, HTML5, CSS3, Sass. Production daily drivers at Wazuh: TypeScript, React, Node.js, and OpenSearch.
 - **Backend & Data:** Node.js, Express, PostgreSQL, MongoDB, Elasticsearch, OpenSearch, MySQL, Oracle SQL, OpenAI, Java, Spring Boot, Bash.
-- **AI & LLMs:** AI Assistant and LLM tooling with OpenAI, including tools revamp, privacy never-send enforcement, RBAC sanitization, and session persistence.
-- **Cloud, CI/CD & Testing:** Docker, Linux, GitHub Actions, AWS, Azure, Vitest, Jest, Playwright, Turborepo, NPM, Yarn.
+- **AI & LLMs:** LLM-powered AI Assistant and tooling with OpenAI, including tools revamp, RBAC-aware response sanitization, privacy controls on data sent to AI providers, and session persistence.
+- **Cloud, CI/CD & Testing:** Docker, Linux, GitHub Actions, AWS, Azure, GCP, Vitest, Jest, Playwright, Turborepo, NPM, Yarn.
 
 ## Notable Professional Experience
-- **Wazuh (Jan 2026 – Present):** Full Stack Engineer. Designed and built the Wazuh AI Assistant end to end, from issue and design to merged PR, for a platform used by 90,000+ users. Designed and shipped security hardening (provider API-key encryption at rest, an encryption key generated on install, and log/CSV injection fixes), and built Case management, Engine Health dashboards, and a unified Security Analytics search, alongside bundle minification and dependency reduction. 180+ merged PRs across wazuh-dashboard, wazuh-dashboard-plugins, and wazuh-dashboard-security-analytics.
-- **Tres Pi Medios for Stanley Black & Decker (Jul 2024 – Jan 2026):** Back End Developer. Designed and built an internal tool loan and repair app for Italy that cut task completion time by 50%, an Azure Function integrating generative AI to automate Zendesk support replies for the US and Canada, and real-time data feeds for Power BI dashboards with i18n support for Italian and English.
-- **SuperGIROS (Jan 2024 – Jul 2024):** Full Stack Developer - Trainee. Designed and built internal back-office tools serving 1,100+ financial service points in Norte de Santander, a Node.js sales chatbot that reduced helpdesk support calls by 60%, and web improvements that raised load speed by 40%.
+- **Wazuh (Jan 2026 – Present):** Full-Stack Engineer. Owns platform applications end to end from issue and design to merged PR for a platform used by 90,000+ users. Builds the Wazuh AI Assistant—an LLM-powered backend turning manual security-platform searches into guided, actionable answers with RBAC-aware responses, privacy never-send controls on data sent to AI providers, and session persistence. Delivers features across Case management, Engine Health dashboards, unified Security Analytics search, Threat Hunting, Vulnerability Detection, and agent management; hardens the dashboard with encrypted provider API keys at rest, install-time generated encryption keys, and log/CSV injection fixes; improves packaging via bundle minification and dependency reduction; and owns CI/CD pipelines with GitHub Actions. 220+ merged PRs across wazuh-dashboard, wazuh-dashboard-plugins, and wazuh-dashboard-security-analytics.
+- **Tres Pi Medios for Stanley Black & Decker (Jul 2024 – Jan 2026):** Back End Developer. Developed and deployed an internal tool loan and repair platform for Italy cutting task execution time by 50%; implemented an Azure Cloud Function integrating generative AI to automate Zendesk support replies for the US and Canada; built conversation routing software on Smooch (now Zendesk Conversations) centralizing channel data so agents have full context on every conversation; migrated the customer support backend to serverless architecture, decommissioning 4 legacy services and optimizing resource usage; delivered real-time data feeds for Power BI dashboards; and shipped full-stack i18n (Italian/English) for Italy and Middle East markets.
+- **SuperGIROS (Jan 2024 – Jul 2024):** Full-Stack Developer - Trainee. Built internal back-office tools serving 1,100+ branches and financial service points in Norte de Santander, an inventory and procurement management application from scratch that cut task turnaround time by 50%, a Node.js sales chatbot that reduced helpdesk calls by 60%, and web performance improvements (code refactoring, query optimization, Angular upgrade, and Java/Spring Boot microservices on Oracle SQL) that raised load speed by 40%.
 
 ## Portfolio & Contact
 - **Online Portfolio:** https://dagadev.net (English) and https://dagadev.net/es (Spanish)

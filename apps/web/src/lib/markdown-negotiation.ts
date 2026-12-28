@@ -22,65 +22,108 @@ export async function generateMarkdownForPath(pathname: string): Promise<string 
     const isEs = cleanPath === '/es';
     const dict = isEs ? es : en;
     const allPosts = sortPostsByDateDesc((await getCollection('posts')).filter(isPublished));
+    const labels = isEs
+      ? {
+          overview: 'Resumen',
+          name: 'Nombre',
+          role: 'Rol',
+          roleValue: 'Ingeniero Full-Stack en Wazuh',
+          location: 'Ubicación',
+          website: 'Sitio web',
+          about: 'Sobre mí',
+          experience: 'Experiencia',
+          client: 'Cliente',
+          keyContributions: 'Contribuciones clave',
+          technologies: 'Tecnologías',
+          skills: 'Stack técnico y habilidades',
+          projects: 'Proyectos destacados',
+          liveUrl: 'En vivo',
+          repository: 'Repositorio',
+          recentArticles: 'Artículos recientes',
+          contact: 'Contacto',
+          contactWebsiteLine: 'Sitio web: https://dagadev.net/es#contact',
+          contactFormLine: 'Correo / Formulario: Disponible directamente en el portafolio.',
+        }
+      : {
+          overview: 'Overview',
+          name: 'Name',
+          role: 'Role',
+          roleValue: 'Full-Stack Engineer at Wazuh',
+          location: 'Location',
+          website: 'Website',
+          about: 'About',
+          experience: 'Experience',
+          client: 'Client',
+          keyContributions: 'Key Contributions',
+          technologies: 'Technologies',
+          skills: 'Core Skills & Stack',
+          projects: 'Selected Projects',
+          liveUrl: 'Live URL',
+          repository: 'Repository',
+          recentArticles: 'Recent Articles',
+          contact: 'Contact',
+          contactWebsiteLine: 'Website: https://dagadev.net/#contact',
+          contactFormLine: 'Email / Form: Available directly on portfolio website.',
+        };
 
     const lines: string[] = [
       `# ${dict.meta.title}`,
       ``,
       `> ${dict.meta.description}`,
       ``,
-      `## Overview`,
-      `- **Name:** Diego Alonso García Guerrero (dagadev)`,
-      `- **Role:** Full-Stack Software Engineer at Wazuh`,
-      `- **Location:** Colombia`,
-      `- **Website:** https://dagadev.net${isEs ? '/es' : ''}`,
+      `## ${labels.overview}`,
+      `- **${labels.name}:** Diego Alonso García Guerrero (dagadev)`,
+      `- **${labels.role}:** ${labels.roleValue}`,
+      `- **${labels.location}:** Colombia`,
+      `- **${labels.website}:** https://dagadev.net${isEs ? '/es' : ''}`,
       `- **GitHub:** https://github.com/Ripdiegozz`,
       `- **LinkedIn:** https://www.linkedin.com/in/dagadev`,
       ``,
-      `## About`,
+      `## ${labels.about}`,
       dict.about.lead,
       ``,
       dict.about.support,
       ``,
-      `## Experience`,
+      `## ${labels.experience}`,
     ];
 
     for (const item of dict.experience.items) {
       lines.push(`### ${item.role} @ ${item.company} (${item.period})`);
-      lines.push(`- **Location:** ${item.location}`);
-      if (item.client) lines.push(`- **Client:** ${item.client}`);
+      lines.push(`- **${labels.location}:** ${item.location}`);
+      if (item.client) lines.push(`- **${labels.client}:** ${item.client}`);
       if (item.highlights && item.highlights.length > 0) {
-        lines.push(`- **Key Contributions:**`);
+        lines.push(`- **${labels.keyContributions}:**`);
         for (const h of item.highlights) {
           lines.push(`  - ${h}`);
         }
       }
       if (item.skills && item.skills.length > 0) {
-        lines.push(`- **Technologies:** ${item.skills.join(', ')}`);
+        lines.push(`- **${labels.technologies}:** ${item.skills.join(', ')}`);
       }
       lines.push(``);
     }
 
-    lines.push(`## Core Skills & Stack`);
+    lines.push(`## ${labels.skills}`);
     for (const group of dict.skills.categories) {
       lines.push(`### ${group.title}`);
       lines.push(`- ${group.skills.join(', ')}`);
       lines.push(``);
     }
 
-    lines.push(`## Selected Projects`);
+    lines.push(`## ${labels.projects}`);
     for (const proj of dict.projects.items) {
       lines.push(`### ${proj.name}`);
       lines.push(`${proj.description}`);
       if (proj.stack && proj.stack.length > 0) {
         lines.push(`- **Stack:** ${proj.stack.join(', ')}`);
       }
-      if (proj.liveUrl) lines.push(`- **Live URL:** ${proj.liveUrl}`);
-      if (proj.repoUrl) lines.push(`- **Repository:** ${proj.repoUrl}`);
+      if (proj.liveUrl) lines.push(`- **${labels.liveUrl}:** ${proj.liveUrl}`);
+      if (proj.repoUrl) lines.push(`- **${labels.repository}:** ${proj.repoUrl}`);
       lines.push(``);
     }
 
     if (allPosts.length > 0) {
-      lines.push(`## Recent Articles`);
+      lines.push(`## ${labels.recentArticles}`);
       for (const post of allPosts.slice(0, 5)) {
         const postUrl = isEs ? `https://dagadev.net/es/blog/${post.id}/` : `https://dagadev.net/blog/${post.id}/`;
         lines.push(`- [${post.data.title}](${postUrl}) — ${post.data.description}`);
@@ -88,9 +131,9 @@ export async function generateMarkdownForPath(pathname: string): Promise<string 
       lines.push(``);
     }
 
-    lines.push(`## Contact`);
-    lines.push(`- Website: https://dagadev.net/#contact`);
-    lines.push(`- Email / Form: Available directly on portfolio website.`);
+    lines.push(`## ${labels.contact}`);
+    lines.push(`- ${labels.contactWebsiteLine}`);
+    lines.push(`- ${labels.contactFormLine}`);
 
     return lines.join('\n');
   }
@@ -99,11 +142,26 @@ export async function generateMarkdownForPath(pathname: string): Promise<string 
   if (cleanPath === '/blog' || cleanPath === '/es/blog') {
     const isEs = cleanPath.startsWith('/es');
     const allPosts = sortPostsByDateDesc((await getCollection('posts')).filter(isPublished));
+    const labels = isEs
+      ? {
+          subtitle:
+            'Artículos y notas de ingeniería sobre arquitectura full-stack, herramientas de IA y sistemas distribuidos.',
+          published: 'Publicado',
+          tags: 'Etiquetas',
+          summary: 'Resumen',
+        }
+      : {
+          subtitle:
+            'Articles and engineering notes on full-stack architecture, AI tooling, and distributed systems.',
+          published: 'Published',
+          tags: 'Tags',
+          summary: 'Summary',
+        };
 
     const lines: string[] = [
       `# Diego Alonso García — Blog`,
       ``,
-      `> Articles and engineering notes on full-stack architecture, AI tooling, and distributed systems.`,
+      `> ${labels.subtitle}`,
       ``,
     ];
 
@@ -111,9 +169,9 @@ export async function generateMarkdownForPath(pathname: string): Promise<string 
       const date = formatBlogDate(post.data.pubDate, isEs ? 'es' : 'en');
       const postUrl = isEs ? `https://dagadev.net/es/blog/${post.id}/` : `https://dagadev.net/blog/${post.id}/`;
       lines.push(`## [${post.data.title}](${postUrl})`);
-      lines.push(`- **Published:** ${date}`);
-      lines.push(`- **Tags:** ${post.data.tags.join(', ')}`);
-      lines.push(`- **Summary:** ${post.data.description}`);
+      lines.push(`- **${labels.published}:** ${date}`);
+      lines.push(`- **${labels.tags}:** ${post.data.tags.join(', ')}`);
+      lines.push(`- **${labels.summary}:** ${post.data.description}`);
       lines.push(``);
     }
 
@@ -130,16 +188,29 @@ export async function generateMarkdownForPath(pathname: string): Promise<string 
     if (post) {
       const isEs = cleanPath.startsWith('/es');
       const date = formatBlogDate(post.data.pubDate, isEs ? 'es' : 'en');
+      const labels = isEs
+        ? {
+            author: 'Autor',
+            date: 'Fecha',
+            tags: 'Etiquetas',
+            canonicalUrl: 'URL canónica',
+          }
+        : {
+            author: 'Author',
+            date: 'Date',
+            tags: 'Tags',
+            canonicalUrl: 'Canonical URL',
+          };
 
       const lines: string[] = [
         `# ${post.data.title}`,
         ``,
         `> ${post.data.description}`,
         ``,
-        `- **Author:** Diego Alonso García Guerrero`,
-        `- **Date:** ${date}`,
-        `- **Tags:** ${post.data.tags.join(', ')}`,
-        `- **Canonical URL:** https://dagadev.net${cleanPath}/`,
+        `- **${labels.author}:** Diego Alonso García Guerrero`,
+        `- **${labels.date}:** ${date}`,
+        `- **${labels.tags}:** ${post.data.tags.join(', ')}`,
+        `- **${labels.canonicalUrl}:** https://dagadev.net${cleanPath}/`,
         ``,
         `---`,
         ``,

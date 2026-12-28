@@ -6,7 +6,7 @@ tags: [meta, astro, engineering]
 draft: false
 ---
 
-This site runs on Astro 5 and deploys to Cloudflare Pages. Content lives in plain markdown under `src/content/posts/` and gets edited through [Keystatic](https://keystatic.com), a local CMS that runs at `/keystatic` during dev. No database, no third-party service.
+This site runs on Astro 7 and deploys to Cloudflare Workers with `@astrojs/cloudflare`. Content lives in plain markdown under `src/content/posts/` and gets edited through [Keystatic](https://keystatic.com), a local CMS that runs at `/keystatic` during dev. No database, no third-party service.
 
 ## Why Keystatic?
 
@@ -20,7 +20,7 @@ One thing worth noting: Keystatic does not manage assets. Images go into `public
 
 ## Stack
 
-- **Astro 5** with the Cloudflare adapter
+- **Astro 7** with the `@astrojs/cloudflare` adapter
 - **Tailwind v4** with CSS custom properties for theming
 - **Keystatic** for content editing
 - **Vitest** for unit tests
@@ -50,7 +50,7 @@ The active heading highlights as you scroll using a passive scroll listener that
 
 ## Deployment
 
-The site deploys to Cloudflare Pages. The build output is static HTML with a small number of edge functions for the contact form and the GitHub activity API.
+The site deploys to Cloudflare Workers via `@astrojs/cloudflare`. The build output is static HTML with SSR routes running in the Workers runtime for the contact form and the GitHub activity API.
 
 Edge functions run in the Cloudflare Workers runtime. Cold starts are in the low milliseconds. The contact form uses Resend for email delivery and a Cloudflare Turnstile token for spam protection.
 
@@ -58,7 +58,8 @@ No analytics yet. That will come once I decide what I want to measure.
 
 ## What's next
 
+The RSS feed is already live at `/rss.xml`. Next up:
+
 - More posts
-- RSS feed
 - OG images per post
 - Search

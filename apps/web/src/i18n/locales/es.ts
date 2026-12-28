@@ -1,11 +1,16 @@
-import { formatHeroKicker, formatYearsOfExperience } from '../../lib/experience';
+import {
+  formatHeroKicker,
+  formatWazuhPrCount,
+  formatWazuhPrKpi,
+  formatYearsOfExperience,
+} from '../../lib/experience';
 import type { TranslationDictionary } from '../types';
 
 export const es: TranslationDictionary = {
   meta: {
-    title: 'Diego García — Desarrollador Full-Stack & Software Engineer',
+    title: 'Diego García — Ingeniero Full-Stack',
     get description() {
-      return `Diego Alonso García, Full Stack Engineer en Wazuh, Colombia, con ${formatYearsOfExperience('es')} de experiencia construyendo aplicaciones web escalables, herramientas de IA y backends de alto rendimiento para más de 90.000 usuarios.`;
+      return `Diego Alonso García, Ingeniero Full-Stack en Wazuh, Colombia, con ${formatYearsOfExperience('es')} de experiencia llevando a producción aplicaciones web, herramientas de IA y backends escalables para más de 90.000 usuarios.`;
     },
     ogLocale: 'es_ES',
     keywords:
@@ -23,6 +28,8 @@ export const es: TranslationDictionary = {
     toggleThemeLabel: 'Cambiar tema de color',
     toggleLanguageLabel: 'Cambiar idioma a Inglés',
     skipToContent: 'Saltar al contenido',
+    mainNavAriaLabel: 'Navegación principal',
+    toggleMenuLabel: 'Abrir o cerrar menú de navegación',
   },
   hero: {
     get kicker() {
@@ -32,7 +39,7 @@ export const es: TranslationDictionary = {
     headlineEmphasis: 'software',
     headlineEnd: ' que llega a producción.',
     get lead() {
-      return `Soy Diego Alonso García, Full Stack Engineer en Wazuh, con ${formatYearsOfExperience('es')} construyendo software en producción. Diseño y construyo herramientas de IA, backends escalables y aplicaciones web para más de 90.000 usuarios.`;
+      return `Soy Diego Alonso García, Ingeniero Full-Stack en Wazuh con ${formatYearsOfExperience('es')} llevando software a producción. Creo herramientas de IA, backends robustos e interfaces web para más de 90.000 usuarios.`;
     },
     contactButton: 'Escríbeme',
     githubAriaLabel: 'Perfil de GitHub',
@@ -42,14 +49,15 @@ export const es: TranslationDictionary = {
   },
   marquee: {
     kicker: 'EMPRESAS Y CLIENTES CON LOS QUE HE TRABAJADO',
+    visitBrandLabel: 'Visitar {brand}',
   },
   about: {
     sectionTitle: 'Sobre mí.',
     get lead() {
-      return `Ingeniero full-stack con ${formatYearsOfExperience('es')} construyendo aplicaciones web en producción, herramientas LLM y sistemas distribuidos, desde software financiero de back-office hasta herramientas de IA en Wazuh.`;
+      return `Ingeniero Full-Stack con ${formatYearsOfExperience('es')} asumiendo sistemas de principio a fin: desde la definición del problema y la arquitectura hasta el despliegue en producción.`;
     },
     support:
-      'Comencé en SuperGIROS, donde diseñé y construí herramientas de back-office para más de 1.100 puntos de atención, un chatbot que redujo las llamadas a la mesa de ayuda en un 60% y mejoras web que aumentaron la velocidad de carga en un 40%. En Tres Pi Medios, diseñé y construí herramientas para Stanley Black & Decker, reduciendo el tiempo de las tareas en un 50% en Italia y automatizando el soporte de Zendesk con IA para EE. UU. y Canadá. Ahora, en Wazuh, diseño y construyo el Wazuh AI Assistant de principio a fin para una plataforma utilizada por más de 90.000 usuarios.',
+      'Me enfoco en herramientas de IA y LLMs con seguridad desde el diseño, arquitecturas web y backend de alto rendimiento, y optimizaciones pragmáticas guiadas por necesidades reales de operación. He llevado software a producción en plataformas financieras de back-office, herramientas empresariales globales para Stanley Black & Decker y sistemas SIEM/XDR de código abierto en Wazuh, priorizando código limpio, despliegues observables y resultados medibles.',
   },
   experience: {
     sectionTitle: 'Trayectoria profesional.',
@@ -68,9 +76,9 @@ export const es: TranslationDictionary = {
         current: true,
         location: 'Remoto',
         highlights: [
-          'Diseñé y construí el Wazuh AI Assistant de principio a fin, desde la idea y el diseño hasta el PR fusionado: renovación de herramientas, aplicación de la política de privacidad de no enviar nunca datos sensibles, sanitización por RBAC y persistencia de sesiones, para que los analistas consulten datos de la plataforma en lenguaje natural.',
-          'Diseñé e implementé el endurecimiento de seguridad del dashboard: cifrado en reposo de las claves API de proveedores, una clave de cifrado generada en la instalación y correcciones de inyección en logs y CSV.',
-          'Construí nuevas superficies y mejoras de plataforma, incluida la gestión de casos, dashboards de Engine Health y una búsqueda unificada de Security Analytics, junto con minificación del bundle y reducción de dependencias para un dashboard utilizado por más de 90.000 usuarios.',
+          'Arquitecté y entregué el Wazuh AI Assistant de principio a fin, transformando búsquedas manuales en la plataforma de seguridad en respuestas guiadas y accionables con sanitización por RBAC, controles estrictos de privacidad sobre los datos enviados a proveedores de IA y persistencia de sesiones.',
+          'Reforcé la seguridad del dashboard mediante cifrado en reposo de claves API de proveedores, generación de llaves en la instalación y correcciones de inyección en logs y CSV, además de mantener flujos de CI/CD en GitHub Actions para despliegues más rápidos y seguros.',
+          'Desarrollé funcionalidades en gestión de casos, Engine Health, Security Analytics, Threat Hunting y detección de vulnerabilidades, a la vez que minifiqué los bundles de producción y reduje dependencias para más de 90.000 usuarios.',
         ],
         skills: [
           'TypeScript',
@@ -84,7 +92,7 @@ export const es: TranslationDictionary = {
         ],
         kpis: [
           { value: '+90k usuarios', label: 'Despliegues de plataforma' },
-          { value: '180+ PR fusionados', label: 'Contribuciones open-source' },
+          { value: formatWazuhPrKpi('es'), label: 'Contribuciones open-source', metric: 'wazuhPrs' },
           { value: 'AI Assistant', label: 'Herramientas GenAI' },
         ],
       },
@@ -97,9 +105,9 @@ export const es: TranslationDictionary = {
         period: 'Jul 2024 – Ene 2026',
         location: 'Remoto',
         highlights: [
-          'Diseñé y construí una plataforma web para gestión y reparación de herramientas para el cliente Stanley Black & Decker Italia, reduciendo el tiempo de atención en un 50%.',
-          'Diseñé y construí una Azure Function con IA generativa para automatizar respuestas de soporte técnico para Stanley Black & Decker (EE. UU. y Canadá).',
-          'Diseñé y construí flujos de datos en tiempo real para dashboards de Power BI y lancé soporte multi-idioma (italiano e inglés).',
+          'Desarrollé y desplegué una plataforma de préstamo y reparación de herramientas para Stanley Black & Decker Italia, reduciendo el tiempo de atención en un 50%, con soporte bilingüe (italiano e inglés) en frontend y backend.',
+          'Automaticé el soporte de Zendesk en EE. UU. y Canadá mediante una Azure Function con IA generativa e implementé el enrutamiento con Smooch (Zendesk Conversations) para unificar el contexto multicanal.',
+          'Migré el backend de soporte al cliente a una arquitectura serverless—retirando cuatro servicios heredados—y entregué flujos de datos en tiempo real para dashboards operativos en Power BI.',
         ],
         skills: [
           'TypeScript',
@@ -127,9 +135,9 @@ export const es: TranslationDictionary = {
         period: 'Ene 2024 – Jul 2024',
         location: 'Presencial / Híbrido',
         highlights: [
-          'Diseñé y construí herramientas internas de back-office para más de 1.100 puntos de atención en Norte de Santander.',
-          'Diseñé y construí un chatbot en Node.js que redujo las llamadas a la mesa de ayuda en un 60%.',
-          'Optimización del rendimiento web en un 40% mediante refactorización, actualización de Angular y microservicios en Java/Spring Boot con Oracle SQL.',
+          'Desarrollé herramientas internas de back-office junto con una aplicación de inventario y compras que redujo los tiempos de respuesta en un 50% para más de 1.100 puntos de atención financiera.',
+          'Creé un chatbot de ventas en Node.js que redujo las llamadas a la mesa de ayuda en un 60%.',
+          'Mejoré la velocidad de carga web en un 40% mediante refactorización, actualizaciones de Angular y microservicios en Java/Spring Boot sobre Oracle SQL.',
         ],
         skills: [
           'Node.js',
@@ -155,14 +163,14 @@ export const es: TranslationDictionary = {
       'Tecnologías y herramientas que utilizo para construir software en producción.',
     coreStackTitle: 'Stack Principal y Herramientas Diarias',
     coreStackSubtitle:
-      'Herramientas principales para sistemas en producción y herramientas de agentes en Wazuh',
+      'Tecnologías clave para sistemas en producción y agentes de IA en Wazuh',
     coreSkills: [
       { name: 'TypeScript', role: 'Lenguaje Principal' },
       { name: 'React', role: 'Arquitectura Frontend' },
       { name: 'Node.js', role: 'Runtime y APIs' },
       { name: 'OpenSearch', role: 'Búsqueda Distribuida & SIEM' },
       { name: 'Elasticsearch', role: 'Indexación y Telemetría' },
-      { name: 'OpenAI', role: 'Tooling de Agentes & LLMs' },
+      { name: 'OpenAI', role: 'Agentes e Integración LLM' },
       { name: 'Docker', role: 'Contenedores y CI' },
       { name: 'Linux', role: 'Entornos de Sistema' },
       { name: 'PostgreSQL', role: 'Base de Datos Relacional' },
@@ -194,7 +202,7 @@ export const es: TranslationDictionary = {
         title: 'Backend y Arquitectura de Datos',
         iconName: 'Cpu',
         description:
-          'APIs de alto rendimiento, búsqueda distribuida y tooling de LLMs.',
+          'APIs de alto rendimiento, búsqueda distribuida e integración de LLMs.',
         skills: [
           'Node.js',
           'OpenSearch',
@@ -239,8 +247,7 @@ export const es: TranslationDictionary = {
     items: [
       {
         name: 'wazuh-dashboard',
-        description:
-          'Interfaz web de código abierto para la plataforma de seguridad Wazuh. Detección de amenazas en tiempo real, visualización y analíticas SIEM/XDR.',
+        description: `Interfaz web de código abierto para la plataforma de seguridad Wazuh. Contribuí con más de ${formatWazuhPrCount().replace('+', '')} PRs fusionados en el Wazuh AI Assistant, seguridad y módulos clave de SIEM/XDR.`,
         stack: ['TypeScript', 'React', 'Node.js', 'OpenSearch', 'Docker'],
         repoUrl: 'https://github.com/wazuh/wazuh-dashboard',
         liveUrl: 'https://wazuh.com',
@@ -248,7 +255,7 @@ export const es: TranslationDictionary = {
       {
         name: 'damped',
         description:
-          'Librería de animaciones físicas basadas en resortes para la web, React y React Native. Core de menos de 7 KB con transiciones de layout y soporte de accesibilidad.',
+          'Librería de animaciones físicas basadas en resortes para la web, React y React Native. Núcleo de menos de 7 KB con transiciones de layout y movimiento accesible.',
         stack: ['TypeScript', 'React', 'Playwright'],
         repoUrl: 'https://github.com/Ripdiegozz/damped',
         liveUrl: 'https://damped.dagadev.net',
@@ -256,8 +263,8 @@ export const es: TranslationDictionary = {
       {
         name: 'Notewave',
         description:
-          'Aplicación web de notas con editor markdown de texto enriquecido y gestión de tareas.',
-        stack: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+          'Aplicación web de notas con edición Markdown enriquecida y gestión de tareas integrada.',
+        stack: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS'],
         repoUrl: 'https://github.com/Ripdiegozz/Notewave',
         liveUrl: 'https://notewave-lake.vercel.app/',
       },
@@ -274,7 +281,7 @@ export const es: TranslationDictionary = {
     more: 'Más',
     syncingTitle: 'La actividad de GitHub se está sincronizando',
     syncingDescription:
-      'Configura tu GITHUB_TOKEN para ver analíticas de contribución en tiempo real.',
+      'Los datos de actividad de GitHub no están disponibles temporalmente. Puedes ver la actividad en vivo en GitHub.',
     viewOnGithub: 'Ver en GitHub',
     inTheLastYear: 'en el último año',
     singularContribution: 'contribución',
@@ -336,11 +343,11 @@ export const es: TranslationDictionary = {
     clearAriaLabel: 'Limpiar conversación',
     closeAriaLabel: 'Cerrar asistente',
     initialMessage:
-      '¡Hola! Pregúntame lo que quieras sobre mi experiencia en Wazuh, proyectos, stack técnico o cómo contactarme.',
+      '¡Hola! Pregúntame lo que quieras sobre el trabajo de Diego en Wazuh, su stack, proyectos o cómo contactarlo.',
     suggestedQuestions: [
-      '¿Qué haces en Wazuh?',
-      '¿Cuáles son tus tecnologías principales?',
-      '¿Cómo puedo contactarte?',
+      '¿Qué hace Diego en Wazuh?',
+      '¿Qué tecnologías de IA y full-stack usa Diego?',
+      '¿Cómo puedo contactar a Diego?',
     ],
     disclaimer: 'Respuestas generadas con IA basadas en datos verificados de ingeniería.',
     errorMessage: 'Ocurrió un error al procesar tu pregunta. Por favor intenta de nuevo.',

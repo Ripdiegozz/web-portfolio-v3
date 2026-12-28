@@ -52,6 +52,9 @@ const QUERY = /* GraphQL */ `
         }
       }
     }
+    wazuhMergedPrs: search(query: "author:Ripdiegozz type:pr is:merged org:wazuh", type: ISSUE, first: 1) {
+      issueCount
+    }
   }
 `;
 
